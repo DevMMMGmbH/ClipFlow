@@ -12,8 +12,7 @@ final class ClipboardStore: ObservableObject {
     private var maxItems: Int { Settings.shared.maxItems }
 
     private init() {
-        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
+        let appSupport = URL.applicationSupportDirectory
         let oldDir = appSupport.appendingPathComponent("ClipboardManager")
         let dir = appSupport.appendingPathComponent("ClipFlow")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

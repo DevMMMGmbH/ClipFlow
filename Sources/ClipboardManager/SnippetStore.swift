@@ -12,8 +12,7 @@ final class SnippetStore: ObservableObject {
     private let saveQueue = DispatchQueue(label: "local.misgin.clipflow.snippetstore.save", qos: .utility)
 
     private init() {
-        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
+        let appSupport = URL.applicationSupportDirectory
         let dir = appSupport.appendingPathComponent("ClipFlow")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         saveURL = dir.appendingPathComponent("snippets.json")
