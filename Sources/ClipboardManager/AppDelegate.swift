@@ -43,6 +43,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         monitor.stop()
         hotkey.unregister()
+        ClipboardStore.shared.flush()
+        SnippetStore.shared.flush()
     }
 
     @objc private func handleToggle() {

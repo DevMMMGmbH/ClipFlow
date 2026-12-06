@@ -12,7 +12,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-VERSION="1.2.3"
+VERSION="$(cat "${SCRIPT_DIR}/VERSION")"
 APP_NAME="ClipFlow"
 BUNDLE_ID="local.misgin.clipflow"
 DMG_NAME="${APP_NAME}-${VERSION}.dmg"

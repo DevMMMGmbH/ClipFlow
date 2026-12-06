@@ -42,6 +42,9 @@ final class SnippetStore: ObservableObject {
         query.isEmpty ? snippets : snippets.filter { $0.matches(query) }
     }
 
+    /// Wartet, bis alle ausstehenden Schreibvorgänge erledigt sind (beim Beenden der App).
+    func flush() { saveQueue.sync {} }
+
     private func save() {
         let snapshot = snippets
         let url = saveURL

@@ -5,6 +5,7 @@ echo "🔨 Kompiliere ClipFlow..."
 swift build --build-system native -c release
 
 APP="ClipFlow.app"
+VERSION="$(cat "$(dirname "$0")/VERSION")"
 BIN=".build/release/ClipFlow"
 
 echo "📦 Erstelle App-Bundle..."
@@ -21,7 +22,7 @@ if [ -f "$ICON_SRC" ]; then
     echo "🖼  AppIcon.icns eingebunden"
 fi
 
-cat > "$APP/Contents/Info.plist" << 'PLIST'
+cat > "$APP/Contents/Info.plist" << PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -33,9 +34,9 @@ cat > "$APP/Contents/Info.plist" << 'PLIST'
     <key>CFBundleName</key>
     <string>ClipFlow</string>
     <key>CFBundleVersion</key>
-    <string>1.2.3</string>
+    <string>${VERSION}</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.2.3</string>
+    <string>${VERSION}</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSPrincipalClass</key>

@@ -71,6 +71,9 @@ final class ClipboardStore: ObservableObject {
         }
     }
 
+    /// Wartet, bis alle ausstehenden Schreibvorgänge erledigt sind (beim Beenden der App).
+    func flush() { saveQueue.sync {} }
+
     private func save() {
         let snapshot = items
         let url = saveURL
