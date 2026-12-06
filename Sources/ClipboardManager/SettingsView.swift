@@ -242,7 +242,7 @@ private struct AboutTab: View {
                 Text("ClipFlow")
                     .font(.system(size: 22, weight: .bold))
 
-                Text("Version 1.1")
+                Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

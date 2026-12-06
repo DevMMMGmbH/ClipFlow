@@ -8,10 +8,13 @@ final class SnippetStore: ObservableObject {
     @Published private(set) var snippets: [Snippet] = []
     private let saveURL: URL
     private let encryptionKey = KeychainHelper.loadOrCreateKey()
+    /// Seriell, damit aufeinanderfolgende save()-Aufrufe die Datei nicht außer Reihe überschreiben.
+    private let saveQueue = DispatchQueue(label: "local.misgin.clipflow.snippetstore.save", qos: .utility)
 
     private init() {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
-            .first!.appendingPathComponent("ClipFlow")
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
+        let dir = appSupport.appendingPathComponent("ClipFlow")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         saveURL = dir.appendingPathComponent("snippets.json")
         load()
@@ -43,7 +46,7 @@ final class SnippetStore: ObservableObject {
         let snapshot = snippets
         let url = saveURL
         let key = encryptionKey
-        DispatchQueue.global(qos: .utility).async {
+        saveQueue.async {
             guard let data = try? JSONEncoder().encode(snapshot),
                   let sealed = try? AES.GCM.seal(data, using: key).combined
             else { return }

@@ -6,11 +6,14 @@ final class ClipboardStore: ObservableObject {
 
     @Published private(set) var items: [ClipboardItem] = []
     private let saveURL: URL
+    /// Seriell, damit aufeinanderfolgende save()-Aufrufe die Datei nicht außer Reihe überschreiben.
+    private let saveQueue = DispatchQueue(label: "local.misgin.clipflow.clipboardstore.save", qos: .utility)
 
     private var maxItems: Int { Settings.shared.maxItems }
 
     private init() {
-        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support")
         let oldDir = appSupport.appendingPathComponent("ClipboardManager")
         let dir = appSupport.appendingPathComponent("ClipFlow")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -71,7 +74,7 @@ final class ClipboardStore: ObservableObject {
     private func save() {
         let snapshot = items
         let url = saveURL
-        DispatchQueue.global(qos: .utility).async {
+        saveQueue.async {
             if let data = try? JSONEncoder().encode(snapshot) {
                 try? data.write(to: url, options: .atomic)
             }
